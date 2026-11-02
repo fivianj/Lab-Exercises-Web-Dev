@@ -1,5 +1,5 @@
-<!doctype html>
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -11,7 +11,164 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </head>
+
   <body class="bg-light">
-    <h1 class="text-center m-4 fs-2">Roth IRA Calculator</h1>
+    <main class="container d-flex justify-content-center py-5">
+      <div class="col-12 col-md-10 col-lg-6">
+        <div class="card shadow-sm p-3 p-md-4">
+
+          <h1 class="text-center my-4 fs-2">
+            Roth IRA Calculator
+          </h1>
+
+          <form class="mt-2">
+
+            <!-- Balance -->
+            <div class="row align-items-center mb-3">
+              <label for="balance" class="col-md-6 col-form-label">
+                Balance ($)
+              </label>
+              <div class="col-md-6">
+                <input
+                  id="balance"
+                  name="balance"
+                  type="text"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <!-- Annual Contribution -->
+            <div class="row align-items-center mb-3">
+              <label for="annualContr" class="col-md-6 col-form-label">
+                Annual Contribution ($)
+              </label>
+              <div class="col-md-6">
+                <input
+                  id="annualContr"
+                  name="annualContr"
+                  type="text"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <!-- Maximize Contributions -->
+            <div class="row mb-3">
+              <label class="col-md-6 col-form-label">
+                Maximize contributions?
+              </label>
+
+              <div class="col-md-6">
+                <div class="form-check">
+                  <input
+                    id="maxContrYes"
+                    type="radio"
+                    name="maxContr"
+                    value="yes"
+                    class="form-check-input"
+                  />
+                  <label for="maxContrYes" class="form-check-label">
+                    Yes
+                  </label>
+                </div>
+
+                <div class="form-check">
+                  <input
+                    id="maxContrNo"
+                    type="radio"
+                    name="maxContr"
+                    value="no"
+                    class="form-check-input"
+                  />
+                  <label for="maxContrNo" class="form-check-label">
+                    No
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-center mb-3">
+              <label for="returnRate" class="col-md-6 col-form-label">
+                Expected return (%)
+              </label>
+              <div class="col-md-6">
+                <input
+                  id="returnRate"
+                  name="returnRate"
+                  type="number"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <div class="row align-items-center mb-3">
+              <label for="ageCurr" class="col-md-6 col-form-label">
+                Current age
+              </label>
+              <div class="col-md-6">
+                <input
+                  id="ageCurr"
+                  name="ageCurr"
+                  type="number"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <div class="row align-items-center mb-3">
+              <label for="ageRetire" class="col-md-6 col-form-label">
+                Retirement age
+              </label>
+              <div class="col-md-6">
+                <input
+                  id="ageRetire"
+                  name="ageRetire"
+                  type="number"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <div class="row align-items-center mb-4">
+              <label for="taxRate" class="col-md-6 col-form-label">
+                Tax rate (%)
+              </label>
+              <div class="col-md-6">
+                <input
+                  id="taxRate"
+                  name="taxRate"
+                  type="number"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <div class="row g-2 mb-4">
+              <div class="col-6">
+                <button type="submit" class="btn btn-primary w-100">
+                  Calculate
+                </button>
+              </div>
+
+              <div class="col-6">
+                <button type="reset" class="btn btn-outline-secondary w-100">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+          </form>
+
+          <p class="text-secondary mb-3">
+            This exercise is a simplified version of the Roth IRA Calculator
+            <a href="https://www.calculator.net/roth-ira-calculator.html">
+              Calculator.net
+            </a>
+          </p>
+
+        </div>
+      </div>
+    </main>
   </body>
 </html>
