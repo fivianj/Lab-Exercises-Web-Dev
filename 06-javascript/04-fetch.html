@@ -4,13 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JavaScript Exercise 04 - Fetch</title>
+    <link rel="stylesheet" href="04-fetch.css" />
   </head>
   <body>
     <main>
       <nav class="navbar">
         <h1 class="brand-logo">Pokedex</h1>
+        <input id="search" type="search" placeholder="Search Pokémon..." />
       </nav>
-      <!-- Use the loader.gif provided in the images/ folder -->
+
+      <img id="loader" src="images/loader.gif" alt="Loading..." />
+
+      <p id="message"></p>
+      <div id="pokemon-container"></div>
     </main>
+
+
+    <script src="04-fetch.js"></script>
   </body>
 </html>

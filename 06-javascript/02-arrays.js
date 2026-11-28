@@ -22,6 +22,15 @@ const pokemons = [
 ];
 
 // Add your code here for: forEachPokemon
+const forEachPokemon = function listPokemons() 
+{
+  let output = '';
+  pokemons.forEach((pokemon) => 
+  {
+    output += `#${pokemon.id} ${pokemon.name} - ${pokemon.types.join(' / ')}\n`;
+  });
+  return output.trim();
+};
 
 console.group('=========== forEachPokemon =========== ');
 console.log(forEachPokemon());
@@ -48,7 +57,13 @@ console.log(forEachPokemon());
 console.groupEnd();
 
 // Add your code here for: filterPokemons
-
+const filterPokemons = function filterByType(type) 
+{
+  return pokemons
+  .filter((pokemon) => pokemon.types.includes(type))
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .map((pokemon) => pokemon.name);
+};
 console.group('=========== filterPokemons =========== ');
 console.log(filterPokemons('Fire'));
 // [ 'Charizard', 'Charmander', 'Charmeleon' ]
@@ -59,6 +74,15 @@ console.log(filterPokemons('Poison'));
 console.groupEnd();
 
 // Add your code here for: searchPokemons
+const searchPokemons = function searchByNameOrType(query) 
+{
+  const q = query.toLowerCase();
+  return pokemons.filter(
+    (pokemon) =>
+    pokemon.name.toLowerCase().includes(q) ||
+    pokemon.types.some((type) => type.toLowerCase().includes(q))
+  );
+};
 
 console.group('=========== searchPokemons =========== ');
 console.log(searchPokemons('Wartortle'));
@@ -77,7 +101,14 @@ console.log(searchPokemons('bug'));
 console.groupEnd();
 
 // Add your code here for: reducePokemons
-
+const reducePokemons = pokemons.reduce((counts, pokemon) => 
+{
+  pokemon.types.forEach((type) => 
+  {
+    counts[type] = (counts[type] || 0) + 1;
+  });
+  return counts;
+}, {});
 console.group('=========== reducePokemons =========== ');
 console.log(reducePokemons);
 // {
