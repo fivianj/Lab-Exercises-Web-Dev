@@ -12,11 +12,12 @@ const server = http.createServer((req, res) => {
     file.serveFile('/welcome.html', 200, {}, req, res);
   }
   // form route
-  else if (req.method === 'GET' && req.url === '') {
+  else if (req.method === 'GET' && req.url === '/form') {
     // fill out this route
+    file.serveFile('/form.html', 200, {}, req, res);
   }
   // form submission
-  else if (req.method === 'POST' && req.url === '') {
+  else if (req.method === 'POST' && req.url === '/formExerciseSubmit') {
     let body = '';
 
     req.on('data', (chunk) => {
@@ -25,6 +26,7 @@ const server = http.createServer((req, res) => {
 
     req.on('end', () => {
       const userdata = querystring.parse(body);
+      console.log(userdata);
       const { usernameInput: name, emailInput: email } = userdata;
 
       res.writeHead(200, { 'Content-Type': 'text/html' });

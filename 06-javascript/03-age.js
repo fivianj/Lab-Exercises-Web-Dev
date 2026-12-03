@@ -39,4 +39,5 @@ console.log(calculateAge('1800-01-01'));
 // Are you sure you are more than 125 years old?
 console.log(calculateAge('invalid-date'));
 // Error: Invalid date format
-\
+
+// Note: These calculations were done on May 18, 2026.
